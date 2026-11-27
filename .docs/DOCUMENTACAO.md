@@ -214,11 +214,13 @@ A execução começou no mesmo mapa e na mesma posição inicial. O nó leu os o
 
 ![Captura da janela durante a exploração da parte 2](assets/real-parte2.png)
 
-![Captura legendada da DFS, da pausa na origem, da rota do A* e da chegada](assets/real-parte2-legendada.gif)
+![Parte 2 lado a lado: janela do simulador e mapa observado durante DFS, pausa na origem, rota do A* e chegada](assets/real-parte2-mapa-lado-a-lado.gif)
+
+À esquerda está a **captura da janela do simulador**. À direita, o **mapa observado pelo nó**, desenhado a partir das leituras ROS recebidas na mesma execução. As células cinza com um ponto continuam desconhecidas. O contador aumenta quando o nó registra uma célula pela primeira vez, incluindo paredes. Depois que a DFS termina, o mapa fica fixo e só a posição do robô muda durante a rota do A*.
 
 A gravação marca quatro momentos confirmados na execução. Durante a **DFS**, o robô explora e volta pelos corredores. A **pausa** começa quando o simulador confirma o retorno à célula inicial `(1, 1)`. A legenda **Execução da rota · A*** entra antes do primeiro comando da rota calculada com o mapa explorado. Na **chegada**, o robô ocupa a célula do alvo `(14, 14)`, destacada no quadro final. Para a gravação, a janela mantém o tabuleiro visível na chegada. A pausa e as legendas são recursos da demonstração.
 
-[Ver também a gravação original sem legendas](assets/real-parte2.gif).
+Versões anteriores: [somente a janela, com legendas](assets/real-parte2-legendada.gif) e [gravação original sem legendas](assets/real-parte2.gif).
 
 As duas partes chegaram ao alvo. O comparador confirmou a mesma sequência de **102 movimentos** na rota final. Os deslocamentos da exploração são adicionais.
 
