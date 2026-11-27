@@ -1,0 +1,1 @@
+Leia AGENTS.md e a skill desenvolver-navegacao. Implemente somente o plano combinado, explicando os conceitos e registrando os comandos e resultados dos testes. Envie ao avaliador os arquivos alterados e requisitos atendidos.

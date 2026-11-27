@@ -1,0 +1,1 @@
+Leia AGENTS.md e a skill avaliar-navegacao. Avalie independentemente a solução contra as fontes e os critérios combinados. Informe falhas com evidência e localização, e identifique requisitos não verificados; proponha perguntas de revisão para o estudante.
