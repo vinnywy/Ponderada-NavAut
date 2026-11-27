@@ -9,6 +9,7 @@ Este documento reúne a descrição da solução, preparação, execução, aval
 - [Especificação e critérios](#especificação-e-critérios)
 - [Execução e testes](#execução-e-testes)
 - [Avaliação e evidências](#avaliação-e-evidências)
+- [Visualizações dos algoritmos](#visualizações-dos-algoritmos)
 - [Simulador Culling Games](#simulador-culling-games)
 - [Proposta inicial](#proposta-inicial)
 
@@ -193,6 +194,24 @@ O simulador original possui laço de desenho sem limite de quadros. No contêine
 
 Na demonstração gráfica foi introduzida a variável opcional `NAV_DELAY` para tornar os passos visíveis. Depois da alteração, os nove testes de algoritmos passaram novamente.
 
+
+## Visualizações dos algoritmos
+
+As imagens abaixo foram geradas com os algoritmos do projeto e o arquivo `1.csv`. **São visualizações geradas, não capturas da janela do simulador.** Para a exploração, as leituras de sensor foram simuladas a partir do CSV e os movimentos foram considerados bem-sucedidos; portanto, esta visualização não verifica a comunicação ROS ou a interface gráfica. O GIF mostra um quadro a cada 12 movimentos.
+
+### Rota com mapa conhecido
+
+O A* encontrou uma rota de 102 movimentos. A linha verde mostra as células da rota, o azul indica o início e o vermelho indica o alvo.
+
+![Rota calculada pelo A* no mapa 1](assets/rota-astar.png)
+
+### Exploração e mapa observado
+
+A animação mostra o estado observado pelo DFS durante 780 movimentos de exploração e retorno. As células cinzas ainda não foram observadas.
+
+![Animação da exploração DFS no mapa 1](assets/exploracao-dfs.gif)
+
+![Mapa observado ao final da exploração](assets/mapa-explorado.png)
 
 ## Simulador Culling Games
 
