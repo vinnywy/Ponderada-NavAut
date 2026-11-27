@@ -20,14 +20,9 @@ A **DFS** guarda o ramo atual numa lista do Python usada como pilha. Ao avançar
 
 Criei o pacote `nav_autonoma` e o nó `navegacao_autonoma` em Python com `rclpy`. O pacote oferece os executáveis `parte1` e `parte2`. Implementei o A* para planejar a rota, a DFS para explorar e montar a grade de ocupação, a BFS para conferir o custo nos testes e o comparador que verifica a sequência de movimentos das duas partes.
 
-O Culling Games já publicava o tópico de sensores e oferecia os serviços abaixo. No meu nó, criei a assinatura do tópico e os clientes dos serviços de mapa e movimento. Nenhum tópico, serviço ou tipo de mensagem novo foi definido para esta solução.
+O Culling Games publica no tópico `/culling_games/robot_sensors` mensagens `RobotSensors` com os oito vizinhos. Criei a assinatura desse tópico no meu nó para atualizar a grade na parte 2. Também criei clientes para os serviços que o simulador já oferece. O cliente de `/get_map` recebe a grade e suas dimensões para o A* da parte 1. O cliente de `/move_command` envia os passos nas duas partes e verifica se o simulador aceitou cada um.
 
-| Interface | O que já vinha no Culling Games | O que implementei |
-| --- | --- | --- |
-| Tópico `/culling_games/robot_sensors` | O simulador publica mensagens `RobotSensors` com os oito vizinhos | Assinatura do tópico e leitura das mensagens para atualizar a grade da parte 2 |
-| Serviço `/get_map` | O simulador responde com a grade completa e suas dimensões | Cliente que lê e reconstrói a grade para o A* da parte 1 |
-| Serviço `/move_command` | O simulador aplica um passo e responde se o movimento foi aceito | Cliente que envia os passos nas duas partes e verifica a confirmação |
-| Serviço `/reset` | O simulador oferece o reinício do labirinto | O nó de navegação não chama esse serviço. O retorno da DFS leva o robô de volta à origem |
+O simulador também oferece o serviço `/reset`. O nó de navegação não precisa chamá-lo, porque a DFS volta à origem pelo próprio caminho. A solução reutiliza os tópicos, os serviços e os tipos de mensagem do Culling Games.
 
 Também ajustei o laço gráfico do simulador para rodar a até 60 quadros por segundo. Os formatos de mensagem e serviço continuam sendo os do pacote original `cg_interfaces`. [Código do nó de navegação](../src/src/nav_autonoma/nav_autonoma/ros_node.py) · [Repositório original do Culling Games](https://github.com/rmnicola/culling_games)
 
@@ -126,10 +121,8 @@ O robô azul percorre a rota até o alvo vermelho. Antes do primeiro movimento, 
 
 ## Como usei a IA
 
-Um exemplo foi decidir quando o robô deveria entrar na célula do alvo.
+Um exemplo foi decidir quando o robô deveria entrar na célula do alvo. No planejamento, separei a exploração do cálculo da rota. A ideia era usar os sensores para descobrir o mapa e, com ele pronto, executar a menor rota.
 
-1. **Planejamento.** Separei a exploração do cálculo da rota. A ideia era usar os sensores para descobrir o mapa e, com ele pronto, executar a menor rota.
-2. **Debate.** Conversei com o assistente sobre parar no primeiro encontro com o alvo ou continuar explorando. Como entrar nessa célula encerra a partida e o primeiro caminho descoberto pode ser mais longo, escolhi registrar o alvo e voltar ao início antes da rota final.
-3. **Implementação e validação.** Com apoio do assistente de código, implementei a exploração com DFS e usei A* para calcular a rota no mapa construído. Conferi a sequência de movimentos das duas partes no simulador e usei a BFS nos testes para verificar o custo.
+Conversei com o assistente sobre parar no primeiro encontro com o alvo ou continuar explorando. Como entrar nessa célula encerra a partida e o primeiro caminho descoberto pode ser mais longo, escolhi registrar o alvo e voltar ao início antes da rota final.
 
-A comparação me permitiu explicar por que a DFS percorre mais passos para aprender o mapa, enquanto o A* resolve o problema de encontrar a menor rota.
+Com apoio do assistente de código, implementei a exploração com DFS e usei A* para calcular a rota no mapa construído. Conferi a sequência de movimentos das duas partes no simulador e usei a BFS nos testes para verificar o custo. Isso me ajudou a explicar por que a DFS percorre mais passos para aprender o mapa, enquanto o A* calcula a menor rota.

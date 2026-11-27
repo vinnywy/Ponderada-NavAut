@@ -8,15 +8,9 @@ Nos mapas `1.csv` e `2.csv`, as duas partes percorreram a mesma sequência de 10
 
 ## Estrutura do projeto
 
-| Pasta | Conteúdo |
-| --- | --- |
-| `.docs/` | Documentação, capturas em `assets/` e resultados dos testes com o simulador em `evidencias/` |
-| `src/` | Workspace ROS 2, com o `Containerfile`, os testes e o script de comparação |
-| `src/src/` | Pacotes ROS 2. `cg` é o simulador, `cg_interfaces` define as mensagens e serviços, `cg_teleop` permite o controle manual e `nav_autonoma` contém a solução |
+A pasta `.docs/` reúne a documentação, as capturas em `assets/` e os resultados dos testes no simulador em `evidencias/`. A pasta `src/` é o workspace ROS 2 e contém o `Containerfile`, os testes e o script de comparação.
 
-O primeiro `src/` é a raiz do workspace. O segundo é a pasta que contém os pacotes compilados pelo `colcon`.
-
-O pacote `nav_autonoma` é a implementação da atividade. Ele usa os tópicos e serviços fornecidos pelo simulador. [O que desenvolvi e o que veio do Culling Games](.docs/DOCUMENTACAO.md#o-que-desenvolvi-e-o-que-veio-do-simulador)
+Dentro do workspace, `src/src/` reúne os pacotes que o `colcon` compila. O pacote `cg` contém o simulador, `cg_interfaces` define as mensagens e os serviços, e `cg_teleop` permite o controle manual. O pacote `nav_autonoma` é a implementação da atividade e usa as interfaces que o simulador disponibiliza. [O que desenvolvi e o que veio do Culling Games](.docs/DOCUMENTACAO.md#o-que-desenvolvi-e-o-que-veio-do-simulador)
 
 ## Como executar
 
