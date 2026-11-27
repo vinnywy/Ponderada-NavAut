@@ -1,6 +1,6 @@
 # Como executar e avaliar
 
-Na raiz deste repositório, construa a imagem e compile os pacotes:
+A partir da pasta `src/` deste repositório, construa a imagem e compile os pacotes:
 
 ```bash
 podman build -t navegacao-ros:local -f Containerfile .

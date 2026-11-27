@@ -1,4 +1,6 @@
-# Proposta para planejamento conjunto
+# Proposta inicial
+
+Este documento registra o planejamento inicial. Os resultados e limitações observados estão em [AVALIACAO.md](AVALIACAO.md).
 
 ## Objetivo e critério de otimização
 
@@ -10,4 +12,4 @@ Encontrar uma rota com o menor número de movimentos entre início e alvo em uma
 
 A comunicação ROS é assíncrona: confirmar sucesso do movimento e usar uma leitura de sensor correspondente à nova posição antes de atualizar o mapa. Coordenadas e valores observados devem ser validados na integração.
 
-A proposta ainda precisa de implementação e testes no simulador; não há garantia de que tudo funcionará sem ajustes. O escopo não exige SLAM físico, odometria real nem reconstrução 3D.
+O escopo não exige SLAM físico, odometria real nem reconstrução 3D.
