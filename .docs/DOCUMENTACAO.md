@@ -9,6 +9,7 @@ Este documento reúne a descrição da solução, preparação, execução, aval
 - [Especificação e critérios](#especificação-e-critérios)
 - [Execução e testes](#execução-e-testes)
 - [Avaliação e evidências](#avaliação-e-evidências)
+- [Capturas reais do simulador](#capturas-reais-do-simulador)
 - [Visualizações dos algoritmos](#visualizações-dos-algoritmos)
 - [Simulador Culling Games](#simulador-culling-games)
 - [Proposta inicial](#proposta-inicial)
@@ -195,6 +196,28 @@ O simulador original possui laço de desenho sem limite de quadros. No contêine
 Na demonstração gráfica foi introduzida a variável opcional `NAV_DELAY` para tornar os passos visíveis. Depois da alteração, os nove testes de algoritmos passaram novamente.
 
 
+## Capturas reais do simulador
+
+As imagens e os GIFs desta seção foram capturados da janela Pygame do Culling Games durante uma execução com ROS 2 Jazzy e o mapa `1.csv`. O quadrado azul é o robô, o vermelho é o alvo e as células escuras são paredes. Os GIFs usam amostras da janela e aceleram a execução.
+
+### Parte 1 · Navegação com mapa conhecido
+
+O nó obteve a grade por `/get_map`, calculou a rota com A* e enviou cada movimento por `/move_command`. A captura mostra o robô percorrendo o caminho já calculado.
+
+![Captura da janela durante a rota da parte 1](assets/real-parte1.png)
+
+![GIF da execução da rota calculada na parte 1](assets/real-parte1.gif)
+
+### Parte 2 · Exploração e reprodução
+
+A execução começou no mesmo mapa e na mesma posição inicial. O nó leu os oito vizinhos pelo tópico de sensores e usou DFS para percorrer os ramos e voltar pelas passagens já observadas. A janela do simulador exibe o labirinto completo. O que o nó descobriu está registrado em `mapa_explorado.json` e ilustrado na seção seguinte. Após retornar ao início, o nó recalculou a rota com A* a partir do mapa observado e a executou.
+
+![Captura da janela durante a exploração da parte 2](assets/real-parte2.png)
+
+![GIF da exploração, retorno e reprodução da rota na parte 2](assets/real-parte2.gif)
+
+As duas partes chegaram ao alvo. O comparador confirmou a mesma sequência de **102 movimentos** na rota final. Os deslocamentos da exploração são adicionais.
+
 ## Visualizações dos algoritmos
 
 As imagens abaixo foram geradas com os algoritmos do projeto e o arquivo `1.csv`. **São visualizações geradas, não capturas da janela do simulador.** Para a exploração, as leituras de sensor foram simuladas a partir do CSV e os movimentos foram considerados bem-sucedidos; portanto, esta visualização não verifica a comunicação ROS ou a interface gráfica. O GIF mostra um quadro a cada 12 movimentos.
@@ -204,6 +227,10 @@ As imagens abaixo foram geradas com os algoritmos do projeto e o arquivo `1.csv`
 O A* encontrou uma rota de 102 movimentos. A linha verde mostra as células da rota, o azul indica o início e o vermelho indica o alvo.
 
 ![Rota calculada pelo A* no mapa 1](assets/rota-astar.png)
+
+O GIF a seguir foi gerado registrando as células retiradas da fila de prioridade do A* no arquivo `1.csv`. O azul-claro marca células já examinadas, o amarelo destaca a célula atual e o verde mostra a rota final. Cada quadro avança até cinco retiradas da fila. O simulador mostra os movimentos do robô, enquanto esta visualização mostra a busca que acontece em memória.
+
+![Visualização gerada da ordem de busca do A* no mapa 1](assets/ordem-busca-astar.gif)
 
 ### Exploração e mapa observado
 
