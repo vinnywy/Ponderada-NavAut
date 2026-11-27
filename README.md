@@ -1,80 +1,33 @@
 # Navegação autônoma em labirinto
 
-**Aluno:** Vinícius Rangel Marques dos Santos
+Vinícius Rangel Marques dos Santos, turma T16.
 
-**Turma:** T16
+O projeto usa Python e ROS 2 para resolver um labirinto no simulador Culling Games. Na primeira parte, o robô recebe o mapa completo e usa A* para achar a menor rota até o alvo. Na segunda, ele explora o labirinto com DFS, monta o mapa a partir dos sensores e volta ao início. Depois, usa A* sobre o mapa que construiu. A BFS serve de referência nos testes para conferir o custo das rotas.
 
-Projeto de navegação autônoma em um labirinto, desenvolvido em Python e ROS 2 com o simulador [Culling Games](https://github.com/rmnicola/culling_games).
-
-A solução está dividida em duas partes:
-
-1. **Mapa conhecido:** recebe a grade do simulador e utiliza A* para encontrar e executar uma rota até o alvo.
-2. **Exploração:** constrói um mapa com os sensores, explora o espaço alcançável com busca em profundidade (DFS), retorna ao início e executa a rota calculada no mapa observado.
-
-A busca em largura (BFS) é usada nos testes como referência para o custo das rotas. Os resultados das duas partes podem ser comparados pelo script do projeto.
-
-Veja a [demonstração da parte 2](.docs/DOCUMENTACAO.md#parte-2--exploração-e-reprodução) com a janela do simulador, o mapa observado e a rota do A* destacados lado a lado.
+Nos mapas `1.csv` e `2.csv`, as duas partes percorreram a mesma sequência de 102 movimentos em cada mapa. A demonstração mostra a janela do simulador ao lado do mapa descoberto pelo robô. [Ver a demonstração da parte 2](.docs/DOCUMENTACAO.md#parte-2--exploração-e-reprodução)
 
 ## Estrutura do projeto
 
-```text
-Ponderada-NavAut/
-├── README.md                  # Apresentação e instruções iniciais
-├── .docs/                     # Documentação do projeto
-└── src/                       # Workspace ROS 2
-    ├── Containerfile          # Ambiente com ROS 2 e Pygame
-    ├── docs/evidencias/       # Resultados dos mapas testados
-    ├── scripts/               # Comparação de rotas
-    ├── tests/                 # Testes dos algoritmos
-    └── src/                   # Pacotes ROS 2
-        ├── cg/                # Simulador e mapas
-        ├── cg_interfaces/     # Mensagens e serviços
-        ├── cg_teleop/         # Controle manual
-        └── nav_autonoma/      # Planejamento, exploração e nó ROS
-```
+| Pasta | Conteúdo |
+| --- | --- |
+| `.docs/` | Documentação, capturas em `assets/` e resultados dos testes com o simulador em `evidencias/` |
+| `src/` | Workspace ROS 2, com o `Containerfile`, os testes e o script de comparação |
+| `src/src/` | Pacotes ROS 2. `cg` é o simulador, `cg_interfaces` define as mensagens e serviços, `cg_teleop` permite o controle manual e `nav_autonoma` contém a solução |
+
+O primeiro `src/` é a raiz do workspace. O segundo é a pasta que contém os pacotes compilados pelo `colcon`.
 
 ## Como executar
 
-É necessário ter **Podman** instalado e acesso à internet para obter a imagem ROS 2. Os comandos abaixo executam o simulador **sem janela gráfica**. Para visualizar o labirinto, consulte as instruções de [execução com janela](.docs/DOCUMENTACAO.md#janela-gráfica-no-linux-x11xwayland).
-
-Clone o repositório e entre no workspace:
+Clone o repositório e entre na pasta do workspace. O ambiente usa Podman, ROS 2 Jazzy e Pygame.
 
 ```bash
 git clone https://github.com/vinnywy/Ponderada-NavAut.git
 cd Ponderada-NavAut/src
-```
-
-Construa a imagem e compile os pacotes:
-
-```bash
 podman build -t navegacao-ros:local -f Containerfile .
-podman run --rm -v "$PWD:/workspace:Z" -w /workspace localhost/navegacao-ros:local bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build'
 ```
 
-Inicie um contêiner e o simulador com o mapa `1.csv`:
+O guia mostra como compilar os pacotes, abrir o simulador, executar as duas partes no mesmo mapa e comparar as rotas. [Execução e testes](.docs/DOCUMENTACAO.md#execução-e-testes)
 
-```bash
-podman run -d --name nav-aula -v "$PWD:/workspace:Z" -w /workspace \
-  -e SDL_VIDEODRIVER=dummy -e SDL_AUDIODRIVER=dummy \
-  localhost/navegacao-ros:local sleep infinity
-podman exec -it nav-aula bash -lc 'source /opt/ros/jazzy/setup.bash; source install/setup.bash; ros2 run cg maze -- --map 1.csv'
-```
+## Declaração de uso de IA
 
-Deixe o simulador aberto e, em **outro terminal**, execute a parte 1:
-
-```bash
-podman exec -it nav-aula bash -lc 'source /opt/ros/jazzy/setup.bash; source install/setup.bash; ros2 run nav_autonoma parte1'
-```
-
-Encerre o simulador com `Ctrl+C` no primeiro terminal e inicie novamente o **mesmo mapa**, usando o comando `ros2 run cg maze` apresentado acima. Depois, no outro terminal, execute a parte 2 e compare os resultados, estando na pasta `Ponderada-NavAut/src`:
-
-```bash
-podman exec -it nav-aula bash -lc 'source /opt/ros/jazzy/setup.bash; source install/setup.bash; ros2 run nav_autonoma parte2'
-python3 scripts/comparar_rotas.py rota_parte1.json mapa_explorado.json
-```
-
-Para encerrar o ambiente, pare o simulador e execute `podman stop nav-aula` seguido de `podman rm nav-aula`. A [documentação de execução](.docs/DOCUMENTACAO.md#execução-e-testes) contém os detalhes, testes e limitações.
-
-## Documentação
-
-A [documentação completa](.docs/DOCUMENTACAO.md) reúne a visão geral, ambiente e dependências, especificação, instruções de execução, avaliação, guia do simulador e proposta inicial.
+Usei um assistente de código para entender o material e desenvolver a atividade. Primeiro planejei a solução, depois debati as alternativas e, por fim, implementei e validei as escolhas com testes. A IA me ajudou a construir a ponderada e a exercitar minha capacidade de analisar o problema, propor formas de implementação e justificar as decisões. [Exemplo desse processo na atividade](.docs/DOCUMENTACAO.md#como-usei-a-ia)
