@@ -33,7 +33,7 @@ Ponderada-NavAut/
 
 ## Como executar
 
-É necessário ter **Podman** instalado e acesso à internet para obter a imagem ROS 2. Os comandos abaixo executam o simulador **sem janela gráfica**. Para visualizar o labirinto, consulte as instruções de [execução com janela](.docs/EXECUCAO.md#janela-gráfica-no-linux-x11xwayland).
+É necessário ter **Podman** instalado e acesso à internet para obter a imagem ROS 2. Os comandos abaixo executam o simulador **sem janela gráfica**. Para visualizar o labirinto, consulte as instruções de [execução com janela](.docs/DOCUMENTACAO.md#janela-gráfica-no-linux-x11xwayland).
 
 Clone o repositório e entre no workspace:
 
@@ -71,16 +71,8 @@ podman exec -it nav-aula bash -lc 'source /opt/ros/jazzy/setup.bash; source inst
 python3 scripts/comparar_rotas.py rota_parte1.json mapa_explorado.json
 ```
 
-Para encerrar o ambiente, pare o simulador e execute `podman stop nav-aula` seguido de `podman rm nav-aula`. A [documentação de execução](.docs/EXECUCAO.md) contém os detalhes, testes e limitações.
+Para encerrar o ambiente, pare o simulador e execute `podman stop nav-aula` seguido de `podman rm nav-aula`. A [documentação de execução](.docs/DOCUMENTACAO.md#execução-e-testes) contém os detalhes, testes e limitações.
 
 ## Documentação
 
-Os arquivos Markdown estão na pasta [`.docs/`](.docs/):
-
-- [Visão geral](.docs/VISAO_GERAL.md): funcionamento das duas partes e arquivos gerados.
-- [Ambiente](.docs/AMBIENTE.md): dependências e preparação do contêiner.
-- [Execução](.docs/EXECUCAO.md): instruções completas, testes e visualização gráfica.
-- [Especificação](.docs/ESPECIFICACAO.md): requisitos, decisões e critérios de aceitação.
-- [Avaliação](.docs/AVALIACAO.md): resultados, evidências e limitações observadas.
-- [Simulador original](.docs/SIMULADOR_ORIGINAL.md): serviços, sensores e controle do Culling Games.
-- [Proposta inicial](.docs/PROPOSTA.md): planejamento e hipóteses iniciais.
+A [documentação completa](.docs/DOCUMENTACAO.md) reúne a visão geral, ambiente e dependências, especificação, instruções de execução, avaliação, guia do simulador e proposta inicial.
