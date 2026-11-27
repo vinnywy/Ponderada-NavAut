@@ -16,6 +16,8 @@ Nos mapas `1.csv` e `2.csv`, as duas partes percorreram a mesma sequência de 10
 
 O primeiro `src/` é a raiz do workspace. O segundo é a pasta que contém os pacotes compilados pelo `colcon`.
 
+O pacote `nav_autonoma` é a implementação da atividade. Ele usa os tópicos e serviços fornecidos pelo simulador. [O que desenvolvi e o que veio do Culling Games](.docs/DOCUMENTACAO.md#o-que-desenvolvi-e-o-que-veio-do-simulador)
+
 ## Como executar
 
 Clone o repositório e entre na pasta do workspace. O ambiente usa Podman, ROS 2 Jazzy e Pygame.

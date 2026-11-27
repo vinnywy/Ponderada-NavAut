@@ -12,7 +12,20 @@ Na **parte 2**, o nó não consulta o mapa completo. Ele começa em uma origem r
 
 O simulador encerra a partida quando o robô entra no alvo. Por isso, durante a DFS o nó registra o alvo quando o sensor o detecta e deixa a entrada para a rota final. Ao terminar a exploração, o robô está de volta à origem. O A* então calcula a menor rota no mapa observado. O comparador verifica os movimentos em ordem, já que os dois mapas usam origens diferentes.
 
-O simulador e as interfaces ROS vieram do Culling Games. O código de planejamento e exploração está em `src/src/nav_autonoma/`. [Repositório original do Culling Games](https://github.com/rmnicola/culling_games)
+## O que desenvolvi e o que veio do simulador
+
+Criei o pacote `nav_autonoma` e o nó `navegacao_autonoma` em Python com `rclpy`. O pacote oferece os executáveis `parte1` e `parte2`. Implementei o A* para planejar a rota, a DFS para explorar e montar a grade de ocupação, a BFS para conferir o custo nos testes e o comparador que verifica a sequência de movimentos das duas partes.
+
+O Culling Games já publicava o tópico de sensores e oferecia os serviços abaixo. No meu nó, criei a assinatura do tópico e os clientes dos serviços de mapa e movimento. Nenhum tópico, serviço ou tipo de mensagem novo foi definido para esta solução.
+
+| Interface | O que já vinha no Culling Games | O que implementei |
+| --- | --- | --- |
+| Tópico `/culling_games/robot_sensors` | O simulador publica mensagens `RobotSensors` com os oito vizinhos | Assinatura do tópico e leitura das mensagens para atualizar a grade da parte 2 |
+| Serviço `/get_map` | O simulador responde com a grade completa e suas dimensões | Cliente que lê e reconstrói a grade para o A* da parte 1 |
+| Serviço `/move_command` | O simulador aplica um passo e responde se o movimento foi aceito | Cliente que envia os passos nas duas partes e verifica a confirmação |
+| Serviço `/reset` | O simulador oferece o reinício do labirinto | O nó de navegação não chama esse serviço. O retorno da DFS leva o robô de volta à origem |
+
+Também ajustei o laço gráfico do simulador para rodar a até 60 quadros por segundo. Os formatos de mensagem e serviço continuam sendo os do pacote original `cg_interfaces`. [Código do nó de navegação](../src/src/nav_autonoma/nav_autonoma/ros_node.py) · [Repositório original do Culling Games](https://github.com/rmnicola/culling_games)
 
 ## Execução e testes
 
