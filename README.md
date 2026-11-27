@@ -1,6 +1,6 @@
 # Navegação autônoma em labirinto
 
-Vinícius Rangel Marques dos Santos, turma T16.
+**Nome:** Vinícius Rangel Marques dos Santos **turma:** T16
 
 O projeto usa Python e ROS 2 para resolver um labirinto no simulador Culling Games. Na primeira parte, o robô recebe o mapa completo e usa A* para achar a menor rota até o alvo. Na segunda, ele explora o labirinto com DFS, monta o mapa a partir dos sensores e volta ao início. Depois, usa A* sobre o mapa que construiu. A BFS serve de referência nos testes para conferir o custo das rotas.
 
