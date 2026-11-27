@@ -13,6 +13,8 @@ A solução está dividida em duas partes:
 
 A busca em largura (BFS) é usada nos testes como referência para o custo das rotas. Os resultados das duas partes podem ser comparados pelo script do projeto.
 
+Veja a [demonstração da parte 2](.docs/DOCUMENTACAO.md#parte-2--exploração-e-reprodução) com a janela do simulador, o mapa observado e a rota do A* destacados lado a lado.
+
 ## Estrutura do projeto
 
 ```text

@@ -17,7 +17,7 @@ Este documento reúne a descrição da solução, preparação, execução, aval
 
 ## Visão geral
 
-Projeto de navegação em labirinto com ROS 2, Python e o simulador Pygame [Culling Games](https://github.com/rmnicola/culling_games). A entrega contempla planejamento com mapa conhecido e exploração para construir um mapa que reproduza a rota. O código do simulador e sua licença foram preservados no projeto; a documentação original está em [SIMULADOR_ORIGINAL.md](#simulador-culling-games).
+Projeto de navegação em labirinto com ROS 2, Python e o simulador Pygame [Culling Games](https://github.com/rmnicola/culling_games). A entrega contempla planejamento com mapa conhecido e exploração para construir um mapa que reproduza a rota. O código e a licença do simulador estão no projeto, junto com o [manual original do Culling Games](#simulador-culling-games). O laço gráfico recebeu um limite de 60 FPS para a demonstração.
 
 - [Especificação, hipóteses e critérios de aceitação](#especificação-e-critérios)
 - [Preparação, execução e comparação das rotas](#execução-e-testes)
@@ -48,10 +48,10 @@ source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
-O comando `ros2 run cg maze -- --map test.csv` inicia o jogo; a janela gráfica requer configuração de acesso ao display do hospedeiro. A compilação e uma chamada ao serviço `/get_map` foram verificadas com SDL em modo sem janela. Esse teste não demonstra a interface gráfica nem a solução da ponderada.
+O comando `ros2 run cg maze -- --map 1.csv` inicia o mesmo labirinto usado nas capturas. Para abrir a janela Pygame, siga a [configuração de acesso gráfico](#janela-gráfica-no-linux-x11xwayland). As duas partes foram verificadas no simulador, inclusive com janela no mapa `1.csv`.
 
 
-Para executar as duas partes e comparar os resultados, consulte [EXECUCAO.md](#execução-e-testes). A especificação está em [ESPECIFICACAO.md](#especificação-e-critérios).
+Consulte [Execução e testes](#execução-e-testes) para rodar as duas partes e comparar os resultados. Os requisitos e as hipóteses estão em [Especificação e critérios](#especificação-e-critérios).
 
 
 ## Especificação e critérios
@@ -218,7 +218,7 @@ A execução começou no mesmo mapa e na mesma posição inicial. O nó leu os o
 
 À esquerda está a **captura da janela do simulador**. À direita, o **mapa observado pelo nó**, desenhado a partir das leituras ROS recebidas na mesma execução. As células cinza com um ponto continuam desconhecidas. O contador aumenta quando o nó registra uma célula pela primeira vez, incluindo paredes. Quando a DFS termina e o robô volta ao início, o traço verde mostra a rota que o A* calculou no mapa observado. A rota permanece visível enquanto o robô azul segue até o alvo. Durante esse percurso, o mapa fica fixo.
 
-A gravação marca quatro momentos confirmados na execução. Durante a **DFS**, o robô explora e volta pelos corredores. A **pausa** começa quando o simulador confirma o retorno à célula inicial `(1, 1)`. A legenda **Execução da rota · A*** entra antes do primeiro comando da rota calculada com o mapa explorado. Na **chegada**, o robô ocupa a célula do alvo `(14, 14)`, destacada no quadro final. Para a gravação, a janela mantém o tabuleiro visível na chegada. A pausa e as legendas são recursos da demonstração.
+A gravação marca quatro momentos confirmados na execução. Durante a **DFS**, o robô explora e volta pelos corredores. A **pausa** começa quando o simulador confirma o retorno à célula inicial `(1, 1)`. A legenda **Execução da rota** entra antes do primeiro comando da rota calculada com o mapa explorado. Na **chegada**, o robô ocupa a célula do alvo `(14, 14)`, destacada no quadro final. Para a gravação, a janela mantém o tabuleiro visível na chegada. A pausa e as legendas são recursos da demonstração.
 
 Versões anteriores: [somente a janela, com legendas](assets/real-parte2-legendada.gif) e [gravação original sem legendas](assets/real-parte2.gif).
 
@@ -391,7 +391,7 @@ dimensões.
 
 ## Proposta inicial
 
-Este documento registra o planejamento inicial. Os resultados e limitações observados estão em [AVALIACAO.md](#avaliação-e-evidências).
+Este documento registra o planejamento inicial. Os resultados e as limitações observadas estão em [Avaliação e evidências](#avaliação-e-evidências).
 
 ### Objetivo e critério de otimização
 
