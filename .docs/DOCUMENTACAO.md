@@ -8,9 +8,13 @@ Cada célula livre é um vértice do grafo. As arestas ligam células vizinhas n
 
 Na **parte 1**, o nó de navegação pede a grade completa ao serviço `/get_map`. O A* usa o custo já percorrido e a distância Manhattan até o alvo para escolher a próxima célula da busca. Manhattan soma as diferenças de linha e coluna. A estimativa funciona aqui porque cada passo altera só uma coordenada e as paredes só podem aumentar o caminho necessário. Com a rota pronta, o nó envia um comando por vez ao serviço `/move_command`.
 
-Na **parte 2**, o nó não consulta o mapa completo. Ele começa em uma origem relativa e recebe as oito células vizinhas pelo tópico `/culling_games/robot_sensors`. A DFS visita uma passagem nova e volta pelo ramo anterior quando ele acaba. A posição é atualizada após o simulador confirmar cada movimento. Uma célula desconhecida fica fora do planejamento até ser observada como livre.
+Na **parte 2**, o nó não consulta o mapa completo. Ele começa em uma origem relativa e recebe as oito células vizinhas pelo tópico `/culling_games/robot_sensors`. A DFS visita uma passagem nova e volta pelo ramo anterior quando ele acaba. Uma célula desconhecida fica fora do planejamento até ser observada como livre.
+
+A ideia de **odometria** aparece de forma simplificada. O nó parte de `(0, 0)` e soma um deslocamento de uma célula à linha ou à coluna após a confirmação de cada movimento. Assim, ele sabe onde registrar a próxima leitura dos sensores. Como as direções são fixas na grade, o código acompanha apenas a posição e dispensa medição de ângulo ou de giro das rodas.
 
 O simulador encerra a partida quando o robô entra no alvo. Por isso, durante a DFS o nó registra o alvo quando o sensor o detecta e deixa a entrada para a rota final. Ao terminar a exploração, o robô está de volta à origem. O A* então calcula a menor rota no mapa observado. O comparador verifica os movimentos em ordem, já que os dois mapas usam origens diferentes.
+
+A **DFS** guarda o ramo atual numa lista do Python usada como pilha. Ao avançar, `append()` coloca a nova posição no topo. Ao voltar, `pop()` remove a última posição, deixando o caminho de retorno disponível. No algoritmo **A\***, a fila de prioridade usa `heapq`, da biblioteca padrão do Python, para retirar a célula com o menor `g + h`. Nos testes, a **BFS** usa `collections.deque` e retira com `popleft()` a célula que entrou primeiro. Isso faz a busca avançar por camadas e permite conferir o menor número de passos. [Código da exploração](../src/src/nav_autonoma/nav_autonoma/exploration.py) e [código das buscas](../src/src/nav_autonoma/nav_autonoma/planning.py).
 
 ## O que desenvolvi e o que veio do simulador
 
